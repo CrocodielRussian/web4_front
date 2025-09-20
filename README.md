@@ -1,59 +1,48 @@
-# Frontend
+# Лабораторная работа 4
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.2.
+## Вариант `489408`
 
-## Development server
+> Java Spring + Angular
 
-To start a local development server, run:
 
-```bash
-ng serve
-```
+## Переписать приложение из предыдущей лабораторной работы с использованием следующих технологий:
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+ - Уровень back-end должен быть основан на Spring.
+ - Уровень front-end должен быть построен на Angular 2+ с использованием обычных полей ввода HTML
+Взаимодействие между уровнями back-end и front-end должно быть организовано посредством REST API.
+Приложение по-прежнему должно включать в себя 2 страницы - стартовую и основную страницу приложения. 
 
-## Code scaffolding
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Обе страницы приложения должны быть адаптированы для отображения в 3 режимах:
 
-```bash
-ng generate component component-name
-```
+ - "Десктопный" - для устройств, ширина экрана которых равна или превышает 1258 пикселей.
+ - "Планшетный" - для устройств, ширина экрана которых равна или превышает 652, но меньше 1258 пикселей.
+ - "Мобильный"- для устройств, ширина экрана которых меньше 652 пикселей.
+Стартовая страница должна содержать следующие элементы:
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+"Шапку", содержащую ФИО студента, номер группы и номер варианта.
+Форму для ввода логина и пароля. Информация о зарегистрированных в системе пользователях должна храниться в отдельной таблице БД (пароль должен храниться в виде хэш-суммы). Доступ неавторизованных пользователей к основной странице приложения должен быть запрещён.
+Основная страница приложения должна содержать следующие элементы:
 
-```bash
-ng generate --help
-```
+Набор полей ввода для задания координат точки и радиуса области в соответствии с вариантом задания: Checkbox {'-5','-4','-3','-2','-1','0','1','2','3'} для координаты по оси X, Text (-5 ... 5) для координаты по оси Y, и Checkbox {'-5','-4','-3','-2','-1','0','1','2','3'} для задания радиуса области. Если поле ввода допускает ввод заведомо некорректных данных (таких, например, как буквы в координатах точки или отрицательный радиус), то приложение должно осуществлять их валидацию.
+Динамически обновляемую картинку, изображающую область на координатной плоскости в соответствии с номером варианта и точки, координаты которых были заданы пользователем. Клик по картинке должен инициировать сценарий, осуществляющий определение координат новой точки и отправку их на сервер для проверки её попадания в область. Цвет точек должен зависить от факта попадания / непопадания в область. Смена радиуса также должна инициировать перерисовку картинки.
+Таблицу со списком результатов предыдущих проверок.
+Кнопку, по которой аутентифицированный пользователь может закрыть свою сессию и вернуться на стартовую страницу приложения.
 
-## Building
+## Дополнительные требования к приложению:
+- Все результаты проверки должны сохраняться в базе данных под управлением СУБД PostgreSQL.
+- Для доступа к БД необходимо использовать Spring Data.
 
-To build the project run:
+## Сборка 
+Angular:
+- install node.js and npm
+- npm install -g @angular/cli
+- ng serve --open
 
-```bash
-ng build
-```
+Spring:
+- start src/main/java/web4/LabApplication.java
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+БД:
+- install PostgersSQL on device
+- start your PostgersSQL server
+- change username and password in resources/application.properties
