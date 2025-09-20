@@ -1,0 +1,83 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkbox-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.graph svg {
+  border: 1px solid black;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid black;
+  padding: 8px;
+  text-align: center;
+}
+
+button {
+  padding: 10px;
+  cursor: pointer;
+}
+
+/* Desktop: >= 1258px */
+@media screen and (min-width: 1258px) {
+  .main-content {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .input-group, .graph, table {
+    flex: 1;
+  }
+}
+
+/* Tablet: 652px - 1257px */
+@media screen and (min-width: 652px) and (max-width: 1257px) {
+  .main-content {
+    flex-direction: column;
+    align-items: center;
+  }
+  .input-group, .graph, table {
+    width: 80%;
+  }
+}
+
+/* Mobile: < 652px */
+@media screen and (max-width: 651px) {
+  .main-content {
+    flex-direction: column;
+  }
+  .input-group, .graph, table {
+    width: 100%;
+  }
+  .checkbox-group {
+    flex-direction: column;
+  }
+}

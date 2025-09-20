@@ -1,0 +1,74 @@
+<div class="container">
+  <header>
+    <h1>Киселев Михаил Васильевич 489408</h1>
+  </header>
+  <div class="main-content">
+    <form #pointForm="ngForm" (ngSubmit)="onSubmit()">
+      <div class="input-group">
+        <label>X:</label>
+        <div class="checkbox-group">
+          <label *ngFor="let x of xValues">
+            <input type="checkbox" [value]="x" [(ngModel)]="selectedX[x]" name="x-{{x}}" (change)="updateX()"> {{x}}
+          </label>
+        </div>
+      </div>
+      <div class="input-group">
+        <label for="y">Y (-5 ... 5):</label>
+        <input type="text" id="y" [(ngModel)]="y" name="y" required pattern="^-?[0-4](\.[0-9]+)?$|^5(\.0+)?$|^-5(\.0+)?$">
+      </div>
+      <div class="input-group">
+        <label>R:</label>
+        <div class="checkbox-group">
+          <label *ngFor="let r of rValues">
+            <input type="checkbox" [value]="r" [(ngModel)]="selectedR[r]" name="r-{{r}}" (change)="updateR()"> {{r}}
+          </label>
+        </div>
+      </div>
+      <button type="submit" [disabled]="!pointForm.valid || !x || !r">Проверить</button>
+      <button type="button" (click)="clearPoints()">Очистить</button>
+    </form>
+    <div class="graph">
+      <svg width="300" height="300" (click)="onGraphClick($event)">
+        <!-- Coordinate system -->
+        <line x1="0" y1="150" x2="300" y2="150" stroke="black"/>
+        <line x1="150" y1="0" x2="150" y2="300" stroke="black"/>
+        <!-- Arrows -->
+        <polygon points="150,0 145,10 155,10" fill="black"/>
+        <polygon points="300,150 290,145 290,155" fill="black"/>
+        <!-- Labels -->
+        <text x="290" y="140">X</text>
+        <text x="160" y="10">Y</text>
+        <!-- Area (Variant 489408) -->
+        @if(r){
+          <path [attr.d]="getAreaPath()" fill="blue" fill-opacity="0.3"/>
+        }
+        @for (point of points; track point){
+          <!-- <circle [attr.cx]="150 + (point.x / r) * 100" [attr.cy]="150 - (point.y / r) * 100"
+                r="5" [attr.fill]="point.hit ? 'green' : 'red'"/> -->
+        
+        }
+      </svg>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>X</th>
+          <th>Y</th>
+          <th>R</th>
+          <th>Попадание</th>
+          <th>Время</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let point of points">
+          <td>{{point.x}}</td>
+          <td>{{point.y}}</td>
+          <td>{{point.r}}</td>
+          <td>{{point.hit ? 'Да' : 'Нет'}}</td>
+          <td>{{point.time}}</td>
+        </tr>
+      </tbody>
+    </table>
+    <button (click)="logout()">Выйти</button>
+  </div>
+</div>
